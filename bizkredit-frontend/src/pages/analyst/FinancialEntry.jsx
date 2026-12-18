@@ -9,9 +9,7 @@ import { useAuth } from '../../context/AuthContext';
 import { nullifyEmptyStrings } from '../../utils/forms';
 import { RATIO_BENCHMARKS, EBITDA_MARGIN_BENCHMARK } from '../../utils/financialReference';
 import { formatINR } from '../../utils/currency';
-
-const STATUS_BADGE = { SUBMITTED: 'info', IN_REVIEW: 'warning', UNDERWRITING_APPROVAL: 'warning', SANCTIONED: 'success', REJECTED: 'danger' };
-const RISK_BADGE = { LOW: 'success', MEDIUM: 'info', HIGH: 'warning', WATCHLIST: 'danger' };
+import { STATUS_BADGE, RISK_BADGE } from '../../utils/constants';
 
 export default function FinancialEntry() {
   const { user } = useAuth();

@@ -6,9 +6,9 @@ import PageHeader from '../../components/PageHeader';
 import smeService from '../../services/smeService';
 import creditService from '../../services/creditService';
 import { formatINR } from '../../utils/currency';
+import { RISK_BADGE } from '../../utils/constants';
 
 const DECISION_STATUSES = ['APPROVED', 'DECLINED', 'CONDITIONAL_APPROVAL'];
-const RISK_BADGE = { LOW: 'success', MEDIUM: 'info', HIGH: 'warning', WATCHLIST: 'danger' };
 
 export default function DecisionForm() {
   // All-proposals overview

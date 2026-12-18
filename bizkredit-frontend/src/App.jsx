@@ -73,7 +73,6 @@ export default function App() {
           <Route path="/analyst/proposals" element={<ProtectedRoute allowedRoles={['CREDIT_ANALYST']}><ProposalBuilder /></ProtectedRoute>} />
 
           <Route path="/underwriting" element={<ProtectedRoute allowedRoles={['UNDERWRITING_MANAGER']}><DecisionForm /></ProtectedRoute>} />
-          <Route path="/underwriting/decisions" element={<ProtectedRoute allowedRoles={['UNDERWRITING_MANAGER']}><DecisionForm /></ProtectedRoute>} />
 
           <Route path="/rm" element={<ProtectedRoute allowedRoles={['RELATIONSHIP_MANAGER']}><RMDashboard /></ProtectedRoute>} />
           <Route path="/rm/portfolio" element={<ProtectedRoute allowedRoles={['RELATIONSHIP_MANAGER']}><PortfolioSummary /></ProtectedRoute>} />
@@ -82,7 +81,6 @@ export default function App() {
           <Route path="/rm/ews" element={<ProtectedRoute allowedRoles={['RELATIONSHIP_MANAGER']}><EWSBoard /></ProtectedRoute>} />
 
           <Route path="/collateral" element={<ProtectedRoute allowedRoles={['COLLATERAL_EVALUATOR']}><CollateralRegister /></ProtectedRoute>} />
-          <Route path="/collateral/register" element={<ProtectedRoute allowedRoles={['COLLATERAL_EVALUATOR']}><CollateralRegister /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

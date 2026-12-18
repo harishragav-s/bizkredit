@@ -8,8 +8,8 @@ import smeService from '../../services/smeService';
 import collateralService from '../../services/collateralService';
 import { useAuth } from '../../context/AuthContext';
 import { formatINR } from '../../utils/currency';
+import { ASSET_TYPES } from '../../utils/constants';
 
-const ASSET_TYPES = ['PROPERTY', 'PLANT', 'MACHINERY', 'RECEIVABLES', 'GOLD', 'SECURITIES', 'FD', 'VEHICLE', 'OTHER'];
 const emptyAsset = () => ({ assetType: 'PROPERTY', description: '', ownerName: '', estimatedValue: '', location: '' });
 
 export default function ApplicationWizard() {

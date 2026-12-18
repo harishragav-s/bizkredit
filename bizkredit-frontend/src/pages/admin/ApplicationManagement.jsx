@@ -4,16 +4,7 @@ import Sidebar from '../../components/Sidebar';
 import PageHeader from '../../components/PageHeader';
 import smeService from '../../services/smeService';
 import { formatINR } from '../../utils/currency';
-
-const STATUS_BADGE = {
-  DRAFT: 'neutral',
-  SUBMITTED: 'info',
-  IN_REVIEW: 'warning',
-  UNDERWRITING_APPROVAL: 'warning',
-  SANCTIONED: 'success',
-  REJECTED: 'danger',
-  DISBURSED: 'info',
-};
+import { STATUS_BADGE } from '../../utils/constants';
 
 
 function BusinessNameCell({ businessId }) {

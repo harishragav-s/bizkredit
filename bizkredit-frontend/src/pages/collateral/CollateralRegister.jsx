@@ -8,10 +8,10 @@ import collateralService from '../../services/collateralService';
 import creditService from '../../services/creditService';
 import { formatINR } from '../../utils/currency';
 import { useAuth } from '../../context/AuthContext';
+import { ASSET_TYPES } from '../../utils/constants';
 
 // Must match collateral-service's AssetType enum exactly - VEHICLE/OTHER
 // were never valid values there and would fail on submit.
-const ASSET_TYPES = ['PROPERTY', 'PLANT', 'MACHINERY', 'RECEIVABLES', 'GOLD', 'SECURITIES', 'FD'];
 
 export default function CollateralRegister() {
   const { user } = useAuth();

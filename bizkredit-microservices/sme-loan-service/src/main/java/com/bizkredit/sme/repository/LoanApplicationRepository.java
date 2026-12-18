@@ -47,5 +47,5 @@ public interface LoanApplicationRepository extends JpaRepository<LoanApplication
     );
 
     @EntityGraph(attributePaths = {"business"})
-    List<LoanApplication> findByRenewedFromFacilityId(Long facilityId);
+    List<LoanApplication> findByRenewedFromFacilityIdOrderByApplicationDateDesc(Long facilityId);
 }

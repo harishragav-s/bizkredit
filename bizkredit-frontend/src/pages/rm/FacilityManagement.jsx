@@ -8,8 +8,8 @@ import creditService from '../../services/creditService';
 import collateralService from '../../services/collateralService';
 import { useAuth } from '../../context/AuthContext';
 import { formatINR } from '../../utils/currency';
+import { PRODUCT_TYPES } from '../../utils/constants';
 
-const PRODUCT_TYPES = ['TERM_LOAN', 'WORKING_CAPITAL_CC', 'OVERDRAFT_FACILITY', 'INVOICE_FINANCING', 'EQUIPMENT_LOAN'];
 const PAYMENT_METHODS = ['BANK_TRANSFER', 'NEFT', 'RTGS', 'IMPS', 'CHEQUE', 'AUTO_DEBIT', 'CASH'];
 
 export default function FacilityManagement() {

@@ -7,6 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 import creditService from '../../services/creditService';
 import collateralService from '../../services/collateralService';
 import { formatINR } from '../../utils/currency';
+import { STATUS_BADGE } from '../../utils/constants';
 
 const PIPELINE_STEPS = [
   { key: 'DRAFT',                  label: 'Draft',              icon: 'bi-pencil',           desc: 'Application saved but not submitted.' },
@@ -18,11 +19,6 @@ const PIPELINE_STEPS = [
 ];
 
 const STATUS_INDEX = Object.fromEntries(PIPELINE_STEPS.map((s, i) => [s.key, i]));
-
-const STATUS_BADGE = {
-  DRAFT: 'neutral', SUBMITTED: 'info', IN_REVIEW: 'warning',
-  UNDERWRITING_APPROVAL: 'warning', SANCTIONED: 'success', REJECTED: 'danger', DISBURSED: 'info',
-};
 
 export default function ApplicationTracker() {
   const { user } = useAuth();

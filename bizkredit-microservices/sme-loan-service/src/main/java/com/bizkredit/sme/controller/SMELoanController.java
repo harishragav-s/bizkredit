@@ -124,9 +124,14 @@ public class SMELoanController {
             @RequestParam(required = false) Long businessId,
             @RequestParam(required = false) ApplicationStatus status,
             @RequestParam(required = false) ProductType productType,
-            @RequestParam(required = false) Long applicantUserId) {
-        return ResponseEntity.ok(ApiResponse.ok("Applications fetched",
-                smeService.getApplicationsFiltered(businessId, status, productType, applicantUserId)));
+            @RequestParam(required = false) Long applicantUserId,
+            @RequestParam(required = false) Long renewedFromFacilityId) {
+        // renewedFromFacilityId is used by collateral-service for a facility's
+        // renewal history; it is not combined with the other filters.
+        List<LoanApplication> applications = renewedFromFacilityId != null
+                ? smeService.getRenewalApplications(renewedFromFacilityId)
+                : smeService.getApplicationsFiltered(businessId, status, productType, applicantUserId);
+        return ResponseEntity.ok(ApiResponse.ok("Applications fetched", applications));
     }
 
 

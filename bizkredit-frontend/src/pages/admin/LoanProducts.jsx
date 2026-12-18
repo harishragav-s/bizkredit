@@ -7,8 +7,7 @@ import smeService from '../../services/smeService';
 import { useAuth } from '../../context/AuthContext';
 import { formatINR } from '../../utils/currency';
 import { nullifyEmptyStrings } from '../../utils/forms';
-
-const PRODUCT_TYPES = ['TERM_LOAN', 'WORKING_CAPITAL_CC', 'OVERDRAFT_FACILITY', 'INVOICE_FINANCING', 'EQUIPMENT_LOAN'];
+import { PRODUCT_TYPES } from '../../utils/constants';
 
 export default function LoanProducts() {
   const { user } = useAuth();

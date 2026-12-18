@@ -309,6 +309,12 @@ public class SMELoanService {
         return loanApplicationRepository.findByBusiness_BusinessId(businessId);
     }
 
+    // BP2-45/54 - applications created as renewals of a facility, most recent first.
+    @Transactional(readOnly = true)
+    public List<LoanApplication> getRenewalApplications(Long facilityId) {
+        return loanApplicationRepository.findByRenewedFromFacilityIdOrderByApplicationDateDesc(facilityId);
+    }
+
     // GET /api/applications with filters
     @Transactional(readOnly = true)
     public List<LoanApplication> getApplicationsFiltered(Long businessId, ApplicationStatus status, ProductType productType, Long applicantUserId) {

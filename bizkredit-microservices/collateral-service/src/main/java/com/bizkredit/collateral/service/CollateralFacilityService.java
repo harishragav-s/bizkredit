@@ -14,7 +14,6 @@ import com.bizkredit.collateral.repository.FacilityAccountRepository;
 import com.bizkredit.collateral.repository.CollateralRecordRepository;
 import com.bizkredit.collateral.repository.CollateralRevaluationRepository;
 import com.bizkredit.collateral.repository.DrawdownRepository;
-import com.bizkredit.collateral.repository.LoanApplicationRepository;
 import com.bizkredit.collateral.repository.WorkingCapitalUtilisationRepository;
 import com.bizkredit.collateral.enums.DrawdownStatus;
 import com.bizkredit.collateral.enums.FacilityStatus;
@@ -40,7 +39,6 @@ public class CollateralFacilityService {
     private final FacilityAccountRepository facilityRepository;
     private final DrawdownRepository drawdownRepository;
     private final WorkingCapitalUtilisationRepository utilisationRepository;
-    private final LoanApplicationRepository loanApplicationRepository;
     private final SmeLoanGateway smeLoanGateway;
     private final CreditGateway creditGateway;
     private final NotificationHelper notificationHelper;
@@ -89,14 +87,14 @@ public class CollateralFacilityService {
     }
 
     @Transactional(readOnly = true)
-    public List<com.bizkredit.collateral.entity.LoanApplication> getRenewalHistory(Long facilityId) {
+    public List<LoanApplicationDTO> getRenewalHistory(Long facilityId) {
         // Facility existence check keeps this consistent with the other
         // facility sub-resource endpoints (404 rather than a silent empty list
         // for a facility ID that doesn't exist at all).
         if (!facilityRepository.existsById(facilityId)) {
             throw new ResourceNotFoundException("Facility not found: " + facilityId);
         }
-        return loanApplicationRepository.findByRenewedFromFacilityIdOrderByApplicationDateDesc(facilityId);
+        return smeLoanGateway.getRenewalApplications(facilityId);
     }
 
     @Transactional

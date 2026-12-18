@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.List;
 import java.util.Map;
 
 
@@ -18,6 +19,11 @@ public interface SmeLoanServiceClient {
 
     @GetMapping("/api/loan-applications/{id}")
     ApiResponse<LoanApplicationDTO> getApplication(@PathVariable("id") Long id);
+
+    // BP2-45/54 - renewal history for a facility, most recent first.
+    @GetMapping("/api/loan-applications")
+    ApiResponse<List<LoanApplicationDTO>> getRenewalApplications(
+            @RequestParam("renewedFromFacilityId") Long facilityId);
 
     @GetMapping("/api/sme-businesses/{id}")
     ApiResponse<SMEBusinessDTO> getBusiness(@PathVariable("id") Long id);

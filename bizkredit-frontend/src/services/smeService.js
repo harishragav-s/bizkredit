@@ -42,9 +42,6 @@ const smeService = {
 
   getDocumentsByBusiness: (businessId) => api.get(`/api/sme-businesses/${businessId}/documents`),
 
-  // Admin: hard-delete a REJECTED application (and its documents) from the DB
-  deleteRejectedApplication: (id) => api.delete(`/api/loan-applications/${id}`),
-
   // Loan Products
   createProduct: (data, createdById) => api.post(`/api/loan-products?createdById=${createdById}`, data),
   getProducts: (status) => api.get('/api/loan-products', { params: status ? { status } : {} }),

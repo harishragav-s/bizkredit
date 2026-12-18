@@ -5,6 +5,7 @@ import com.bizkredit.collateral.entity.CollateralRecord;
 import com.bizkredit.collateral.entity.CollateralRevaluation;
 import com.bizkredit.collateral.entity.Drawdown;
 import com.bizkredit.collateral.dto.ApiResponse;
+import com.bizkredit.collateral.dto.LoanApplicationDTO;
 import com.bizkredit.collateral.enums.FacilityStatus;
 import com.bizkredit.collateral.service.CollateralFacilityService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -120,7 +121,7 @@ public class CollateralFacilityController {
 
     @GetMapping("/api/facilities/{id}/renewal-history")
     @PreAuthorize("hasAnyRole('RELATIONSHIP_MANAGER','CREDIT_ANALYST','ADMIN')")
-    public ResponseEntity<ApiResponse<List<com.bizkredit.collateral.entity.LoanApplication>>> getRenewalHistory(
+    public ResponseEntity<ApiResponse<List<LoanApplicationDTO>>> getRenewalHistory(
             @PathVariable Long id) {
 
         return ResponseEntity.ok(ApiResponse.ok("Renewal history fetched", service.getRenewalHistory(id)));

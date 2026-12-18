@@ -4,7 +4,6 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
@@ -18,14 +17,6 @@ public class JwtUtil {
 
     @Value("${jwt.secret}")
     private String secretKey;
-
-    @Value("${jwt.expiration}")
-    private long jwtExpiration;
-
-    // Generate token without extra claims
-    public String generateToken(UserDetails userDetails) {
-        return generateToken(userDetails, Map.of()); // empty claims
-    }
 
     /**
      * Mints a short-lived internal token for calls where the real caller's
@@ -51,25 +42,6 @@ public class JwtUtil {
                 .compact();
     }
 
-    // Generate JWT token
-    public String generateToken(UserDetails userDetails, Map<String, Object> claims) {
-        Date now = new Date();
-        Date expiryDate = new Date(now.getTime() + jwtExpiration);
-
-        return Jwts.builder()
-                .claims(claims)               // custom data
-                .subject(userDetails.getUsername())
-                .issuedAt(now)
-                .expiration(expiryDate)
-                .signWith(signingKey())       // sign token
-                .compact();
-    }
-
-    public boolean isTokenValid(String token, UserDetails userDetails) {
-        return userDetails.getUsername().equals(extractUsername(token))
-                && !isTokenExpired(token);
-    }
-
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
     }
@@ -81,10 +53,6 @@ public class JwtUtil {
     // Generic method to extract any claim
     public <T> T extractClaim(String token, Function<Claims, T> claimResolver) {
         return claimResolver.apply(extractAllClaims(token));
-    }
-
-    private boolean isTokenExpired(String token) {
-        return extractExpiration(token).before(new Date());
     }
 
     // Parse token and get all claims
